@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: #FFF8F3;
+    color: #3A2E2E;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html.dark body {
+    background-color: #140E12;
+    color: #FDF7F8;
+  }
+
+  /* Custom Romantic Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FAF3EE;
+  }
+  html.dark ::-webkit-scrollbar-track {
+    background: #1C151A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #EAB5BC;
+    border-radius: 9999px;
+  }
+  html.dark ::-webkit-scrollbar-thumb {
+    background: #752D42;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #D98BA0;
+  }
+}
+
+@layer utilities {
+  .text-shadow-romantic {
+    text-shadow: 0 2px 10px rgba(217, 139, 160, 0.3);
+  }
+  
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(245, 214, 217, 0.5);
+  }
+
+  html.dark .glass-card {
+    background: rgba(36, 27, 33, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(217, 139, 160, 0.2);
+  }
+
+  .glass-card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .glass-card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(217, 139, 160, 0.25);
+    border-color: rgba(201, 162, 126, 0.7);
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(201, 162, 126, 0.1) 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(201, 162, 126, 0.1) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+  }
+
+  .rose-gradient {
+    background: linear-gradient(135deg, #FFF0F3 0%, #F5D6D9 50%, #FAF3EE 100%);
+  }
+
+  html.dark .rose-gradient {
+    background: linear-gradient(135deg, #241B21 0%, #2E1B25 50%, #1C151A 100%);
+  }
+
+  .rose-gold-text {
+    background: linear-gradient(135deg, #B76E79 0%, #C9A27E 50%, #B76E79 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .wa-pulse-animation {
+    animation: waPulse 2s infinite;
+  }
+}
+
+@keyframes waPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Hide scrollbar for clean carousels while keeping functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
